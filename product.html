@@ -7,6 +7,8 @@
     <!-- Google Fonts & Font Awesome -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Added Devicon CSS so technology icons display correctly -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <!-- Favicon link tags -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -59,12 +61,12 @@
             background-clip: text;
             color: transparent;
             text-decoration: none;
-            display: inline-block;  /* ensures proper wrapping */
+            display: inline-block;
         }
         .logo img {
             height: 32px;
             width: auto;
-            vertical-align: middle; /* aligns with any adjacent text */
+            vertical-align: middle;
         }
         .main-nav ul {
             display: flex;
@@ -213,6 +215,33 @@
         }
         .hex h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
         .hex p { font-size: 0.7rem; opacity: 0.8; }
+
+        /* [CHANGED] Added Orchestrator diamond style */
+        .orchestrator-node {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: #3b82f6;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3;
+            text-align: center;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .orchestrator-node:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            background: #2563eb;
+        }
+        .orchestrator-node h3 { font-size: 1.2rem; margin-bottom: 0.3rem; color: white; }
+        .orchestrator-node p { font-size: 0.7rem; color: white; opacity: 0.9; }
+
         .lines-svg {
             position: absolute;
             top: 0;
@@ -326,14 +355,36 @@
             gap: 2rem;
             justify-content: space-between;
         }
+        .footer-col { flex: 1 1 160px; min-width: 0; }
         .footer-col ul { list-style: none; }
         .footer-col li { margin-bottom: 0.6rem; }
         .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
         .footer-col a:hover { color: #3b82f6; }
+        .newsletter-form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+        .newsletter-input {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 0.5rem;
+            border-radius: 40px;
+            color: white;
+            flex: 1;
+            min-width: 0;
+        }
+        .subscribe-btn {
+            background: #3b82f6;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+        }
+        .social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .social-icons a { color: #94a3b8; font-size: 1.2rem; }
         .copyright { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #1e293b; font-size: 0.75rem; color: #64748b; }
 
         @media (max-width: 768px) {
             .hex-grid { grid-template-columns: repeat(2, 1fr); }
+            .orchestrator-node { width: 120px; height: 120px; }
             .tech-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-container { flex-direction: column; }
         }
@@ -346,9 +397,7 @@
         <div class="logo">
             <a href="/index.html">
                 <picture>
-                    <!-- Mobile: show only the icon (adjust breakpoint as needed) -->
                     <source media="(max-width: 768px)" srcset="/logo-icon.svg">
-                    <!-- Desktop: show the full lockup (icon + wordmark) -->
                     <img src="/logo-lockup.svg" alt="Genesis Craft AI">
                 </picture>
             </a>
@@ -382,7 +431,7 @@
     <!-- ARCHITECTURE OVERVIEW -->
     <div class="architecture">
         <h2 style="text-align:center;">How It Works: Multi‑Agent Intelligence</h2>
-        <p style="text-align:center; color:#94a3b8;">Six specialized AI agents work together like a development team, each handling a distinct part of the process.</p>
+        <p style="text-align:center; color:#94a3b8;">Six specialized AI agents work together like a development team, coordinated by the Multi‑Agent Orchestrator — each handling a distinct part of the process.</p>
         <div class="diagram-wrapper">
             <div class="hex-grid" id="hexGrid">
                 <div class="hex" data-agent="planner"><h3>Planner</h3><p>Architecture</p></div>
@@ -391,6 +440,11 @@
                 <div class="hex" data-agent="validator"><h3>Validator</h3><p>5‑layer</p></div>
                 <div class="hex" data-agent="integrator"><h3>Integrator</h3><p>Merge</p></div>
                 <div class="hex" data-agent="deployer"><h3>Deployer</h3><p>Deploy</p></div>
+            </div>
+            <!-- Orchestrator diamond node -->
+            <div class="orchestrator-node" data-agent="orchestrator">
+                <h3>Orchestrator</h3>
+                <p>Multi‑Agent / Multi‑Service</p>
             </div>
             <svg id="linesSvg" class="lines-svg"></svg>
         </div>
@@ -472,12 +526,26 @@
         <div class="footer-col"><h3>Resources</h3><ul><li><a href="/docs.html">Documentation</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/case-studies.html">Case Studies</a></li><li><a href="/api-reference.html">API Reference</a></li></ul></div>
         <div class="footer-col"><h3>Company</h3><ul><li><a href="/about.html">About Us</a></li><li><a href="/careers.html">Careers</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
         <div class="footer-col"><h3>Legal</h3><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms-of-service.html">Terms of Service</a></li><li><a href="/gdpr-ccpa.html">GDPR/CCPA</a></li></ul></div>
-        <div class="footer-col"><h3>Stay in the loop</h3><p style="color:#94a3b8; font-size:0.8rem;">Get updates and AI tips</p><div class="newsletter-form" style="display:flex; gap:0.5rem;"><input type="email" placeholder="Your email" style="background:#1e293b; border:1px solid #334155; border-radius:40px; padding:0.5rem; flex:1;"><button class="subscribe-btn" style="background:#3b82f6; border:none; padding:0.5rem 1rem; border-radius:40px; color:white;">Subscribe</button></div><div class="social-icons" style="display:flex; gap:1rem; margin-top:1rem;"><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-discord"></i></a></div></div>
+        <div class="footer-col">
+            <h3>Stay in the loop</h3>
+            <p style="color:#94a3b8; font-size:0.8rem;">Get updates and AI tips</p>
+            <!-- [CHANGED] Proper Netlify form with real social links -->
+            <form name="newsletter" method="POST" action="/thank-you" data-netlify="true" class="newsletter-form">
+                <input type="hidden" name="form-name" value="newsletter">
+                <input type="email" name="email" placeholder="Your e-mail" required class="newsletter-input">
+                <button type="submit" class="subscribe-btn">Subscribe</button>
+            </form>
+            <div class="social-icons">
+                <a href="https://github.com/genesiscraft-ai" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+                <a href="https://x.com/genesiscraft_ai" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/company/genesiscraft-ai/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://discord.gg/genesiscraftai" target="_blank" rel="noopener"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
     </div>
     <div class="copyright">© 2026 Genesis Craft AI, Inc. All rights reserved.</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.js"></script>
 <script>
     // ---------- Architecture diagram (hexagons + connected lines) ----------
     const agentDetails = {
@@ -486,29 +554,32 @@
         backend: { title: "Backend Agent", desc: "Creates scalable Node/FastAPI/Django backends with RESTful APIs, authentication, and database integration." },
         validator: { title: "Validator Agent", desc: "Performs five‑layer validation to ensure production‑ready quality." },
         integrator: { title: "Integrator Agent", desc: "Merges frontend and backend code, resolves conflicts, and creates a unified project." },
-        deployer: { title: "Deployer Agent", desc: "Packages your app and deploys it to Vercel, AWS, Netlify, or your own infrastructure—with one click." }
+        deployer: { title: "Deployer Agent", desc: "Packages your app and deploys it to Vercel, AWS, Netlify, or your own infrastructure—with one click." },
+        orchestrator: { title: "Multi‑Agent/Multi‑Service Orchestrator", desc: "Routes tasks, manages execution flow, and performs iterative refinement across all agents — the central nervous system of Genesis Craft AI." }
     };
-    const hexagons = document.querySelectorAll('.hex');
+    const nodes = document.querySelectorAll('.hex, .orchestrator-node');
     const detailDiv = document.getElementById('agentDetail');
     function showAgent(agentId) {
         detailDiv.innerHTML = `<h3>${agentDetails[agentId].title}</h3><p>${agentDetails[agentId].desc}</p>`;
-        hexagons.forEach(h => h.classList.remove('active'));
-        document.querySelector(`.hex[data-agent="${agentId}"]`).classList.add('active');
+        nodes.forEach(n => n.classList.remove('active'));
+        const activeNode = document.querySelector(`.hex[data-agent="${agentId}"], .orchestrator-node[data-agent="${agentId}"]`);
+        if (activeNode) activeNode.classList.add('active');
     }
-    hexagons.forEach(hex => hex.addEventListener('click', () => showAgent(hex.dataset.agent)));
+    nodes.forEach(node => node.addEventListener('click', () => showAgent(node.dataset.agent)));
     showAgent('planner');
 
     // Draw connecting lines
     function drawLines() {
         const svg = document.getElementById('linesSvg');
-        const grid = document.getElementById('hexGrid');
-        const rect = grid.getBoundingClientRect();
+        const wrapper = document.querySelector('.diagram-wrapper');
+        const rect = wrapper.getBoundingClientRect();
         const svgRect = svg.getBoundingClientRect();
-        const points = Array.from(grid.children).map(el => {
+        const points = Array.from(nodes).map(el => {
             const r = el.getBoundingClientRect();
             return { x: r.left + r.width/2 - svgRect.left, y: r.top + r.height/2 - svgRect.top };
         });
         svg.innerHTML = '';
+        // Existing connections among hexes
         const connections = [[0,1],[1,2],[2,5],[5,4],[4,3],[3,0],[0,5],[1,4],[2,3]];
         connections.forEach(([i,j]) => {
             const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -518,6 +589,20 @@
             line.setAttribute('stroke-dasharray', '5'); line.setAttribute('opacity', '0.6');
             svg.appendChild(line);
         });
+        // [ADDED] Connect orchestrator to all six agents
+        const orchestratorIndex = points.length - 1; // last element is orchestrator
+        for (let i = 0; i < orchestratorIndex; i++) {
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', points[orchestratorIndex].x);
+            line.setAttribute('y1', points[orchestratorIndex].y);
+            line.setAttribute('x2', points[i].x);
+            line.setAttribute('y2', points[i].y);
+            line.setAttribute('stroke', '#3b82f6');
+            line.setAttribute('stroke-width', '2');
+            line.setAttribute('stroke-dasharray', '5');
+            line.setAttribute('opacity', '0.4');
+            svg.appendChild(line);
+        }
     }
     window.addEventListener('load', drawLines);
     window.addEventListener('resize', drawLines);

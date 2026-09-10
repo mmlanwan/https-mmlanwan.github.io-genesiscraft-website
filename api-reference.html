@@ -28,15 +28,57 @@
         .endpoint { background: #0f172a; border-radius: 24px; margin-bottom: 2rem; border: 1px solid #1e293b; padding: 1.5rem; }
         .endpoint h2 { color: #3b82f6; margin-bottom: 0.5rem; }
         .method { display: inline-block; background: #10b981; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem; font-weight: bold; margin-right: 0.5rem; color: white; }
+        .method.auth { background: #f59e0b; }
         .url { font-family: monospace; background: #1e293b; padding: 0.2rem 0.5rem; border-radius: 8px; }
         pre { background: #010409; padding: 1rem; border-radius: 16px; overflow-x: auto; margin: 1rem 0; }
+        code { font-family: monospace; background: #1e293b; padding: 0.2rem 0.4rem; border-radius: 6px; font-size: 0.85rem; }
+        .note {
+            background: #1e293b;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border-left: 3px solid #f59e0b;
+            color: #cbd5e1;
+        }
         .footer { background: #0f172a; border-top: 1px solid #1e293b; padding: 3rem 2rem 1.5rem; margin-top: 4rem; }
         .footer-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+        /* ============================================================
+           flex: 1 1 160px; min-width: 0 prevents footer
+           columns from overflowing on narrow viewports, consistent
+           with the rest of the marketing site.
+           ============================================================ */
+        .footer-col { flex: 1 1 160px; min-width: 0; }
         .footer-col ul { list-style: none; }
         .footer-col li { margin-bottom: 0.6rem; }
         .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
         .footer-col a:hover { color: #3b82f6; }
         .copyright { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #1e293b; font-size: 0.75rem; color: #64748b; }
+
+        /* ============================================================
+           Newsletter form styles — consistent with other
+           pages so the Netlify form renders correctly and matches
+           the site-wide "Stay in the loop" pattern.
+           ============================================================ */
+        .newsletter-form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+        .newsletter-input {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 0.5rem;
+            border-radius: 40px;
+            color: white;
+            flex: 1;
+            min-width: 0;
+        }
+        .subscribe-btn {
+            background: #3b82f6;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+        }
+        .social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .social-icons a { color: #94a3b8; font-size: 1.2rem; }
 
         /* Header styles */
         .site-header {
@@ -141,44 +183,129 @@
 <div class="container">
     <div class="api-header">
         <h1>API Reference</h1>
-        <p>RESTful API for generating full‑stack applications programmatically.</p>
+        <!-- Corrected scope: the API supports generation tasks and billing endpoints; there is no /v1/generate -->
+        <p>RESTful API for generating full‑stack applications and managing billing programmatically.</p>
     </div>
 
+    <div class="note">
+        <strong>Base URL:</strong> <code>https://api.genesiscraft.ai</code><br>
+        <strong>Authentication:</strong> All endpoints marked <span class="method auth">JWT</span> require a valid bearer token in the <code>Authorization</code> header:
+        <pre>Authorization: Bearer &lt;your_jwt&gt;</pre>
+        Tokens are issued by the signup / login flow and stored client‑side. There is no API key required to use the dashboard experience.
+    </div>
+
+    <!-- ============================================================
+         Corrected endpoint: POST /api/generate (not /v1/generate).
+         Requires JWT. Returns task_id, status "processing", and websocket_url.
+         ============================================================ -->
     <div class="endpoint">
-        <h2><span class="method">POST</span> <span class="url">/v1/generate</span></h2>
-        <p>Start a new generation task.</p>
+        <h2><span class="method auth">JWT</span> <span class="method">POST</span> <span class="url">/api/generate</span></h2>
+        <p>Start a new full‑stack generation task.</p>
         <p><strong>Request body (JSON):</strong></p>
         <pre>{
-  "prompt": "Build a task manager with drag-and-drop",
-  "options": {
-    "frontend_framework": "react",
-    "backend_framework": "fastapi"
+  "prompt": "Build a task manager with drag-and-drop and team chat",
+  "requirements": {
+    "frontend": { "framework": "react" },
+    "backend":  { "framework": "fastapi" },
+    "database": "postgresql"
   }
 }</pre>
         <p><strong>Response:</strong></p>
         <pre>{
-  "task_id": "task_abc123",
-  "status": "pending",
-  "websocket_url": "wss://api.genesiscraft.ai/ws/tasks/task_abc123"
+  "task_id": "task_1699999999_-123456789",
+  "status": "processing",
+  "websocket_url": "/ws/tasks/task_1699999999_-123456789"
 }</pre>
+        <p>The <code>websocket_url</code> is a same‑host path. Connect with:</p>
+        <pre>wss://app.genesiscraft.ai/ws/tasks/&lt;task_id&gt;</pre>
+        <div class="note">
+            If your plan limit has been exceeded, the endpoint returns <code>HTTP 403</code> with a message like <em>“Usage limit exceeded. Please upgrade your plan.”</em>
+        </div>
     </div>
 
+    <!-- ============================================================
+         Task status is delivered over the WebSocket stream,
+         not via a separate REST endpoint. There is no /v1/tasks/{id}.
+         ============================================================ -->
     <div class="endpoint">
-        <h2><span class="method">GET</span> <span class="url">/v1/tasks/{task_id}</span></h2>
-        <p>Get task status and generated artifacts.</p>
+        <h2><span class="method">WS</span> <span class="url">/ws/tasks/{task_id}</span></h2>
+        <p>Real‑time task updates. Each message is a JSON object with the task state and, when complete, the artifacts.</p>
         <pre>{
-  "task_id": "task_abc123",
   "status": "completed",
-  "artifacts": [
-    {"file_path": "src/App.jsx", "content": "...", "language": "javascript"}
-  ]
+  "agent_states": {
+    "planner": "completed",
+    "frontend": "completed",
+    "backend": "completed",
+    "validator": "completed",
+    "integrator": "completed",
+    "deployer": "completed"
+  },
+  "current_agent": null,
+  "error": null
+}</pre>
+        <p>When artifacts are ready, they can be downloaded from the dashboard or via the task metadata returned by the WebSocket stream.</p>
+    </div>
+
+    <!-- ============================================================
+         Health endpoints: /health and / are both correct.
+         ============================================================ -->
+    <div class="endpoint">
+        <h2><span class="method">GET</span> <span class="url">/health</span></h2>
+        <p>Health check endpoint used by the load balancer.</p>
+        <pre>{"status": "ok"}</pre>
+    </div>
+
+    <div class="endpoint">
+        <h2><span class="method">GET</span> <span class="url">/</span></h2>
+        <p>Root health check.</p>
+        <pre>{"status": "ok", "service": "genesis-craft-backend"}</pre>
+    </div>
+
+    <!-- ============================================================
+         Billing endpoints — these exist under /api/billing
+         and are also required for the marketing site and the React
+         dashboard to function.
+         ============================================================ -->
+    <div class="endpoint">
+        <h2><span class="method auth">JWT</span> <span class="method">GET</span> <span class="url">/api/billing/subscription</span></h2>
+        <p>Return the authenticated user’s current plan, limits, and usage.</p>
+        <pre>{
+  "plan": "pro_monthly",
+  "status": "active",
+  "limits": {
+    "monthly_tokens": 100000,
+    "monthly_requests": 1000,
+    "max_projects": 50
+  },
+  "usage": {
+    "tokens_used": 20400,
+    "requests_used": 12,
+    "overage_cost": 0.0,
+    "is_over_limit": false
+  }
 }</pre>
     </div>
 
     <div class="endpoint">
-        <h2><span class="method">GET</span> <span class="url">/v1/health</span></h2>
-        <p>Health check endpoint.</p>
-        <pre>{"status": "ok"}</pre>
+        <h2><span class="method auth">JWT</span> <span class="method">POST</span> <span class="url">/api/billing/create-checkout-session</span></h2>
+        <p>Create a Stripe Checkout session for a paid plan (Pro, Team, or Enterprise in fixed/hybrid mode). Returns a redirect URL.</p>
+        <pre>{
+  "plan": "pro_monthly"
+}</pre>
+        <pre>{
+  "success": true,
+  "url": "https://checkout.stripe.com/pay/cs_test_...",
+  "session_id": "cs_test_..."
+}</pre>
+    </div>
+
+    <div class="endpoint">
+        <h2><span class="method">GET</span> <span class="url">/api/billing/public/plans</span></h2>
+        <p>Public plans endpoint used by marketing pages (<code>pricing.html</code>, <code>enterprise.html</code>). No authentication required. Returns the available plans and the current <code>enterprise_mode</code>.</p>
+        <pre>{
+  "plans": { "...": {} },
+  "enterprise_mode": "hybrid"
+}</pre>
     </div>
 </div>
 
@@ -188,7 +315,30 @@
         <div class="footer-col"><h3>Resources</h3><ul><li><a href="/docs.html">Documentation</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/case-studies.html">Case Studies</a></li><li><a href="/api-reference.html">API Reference</a></li></ul></div>
         <div class="footer-col"><h3>Company</h3><ul><li><a href="/about.html">About Us</a></li><li><a href="/careers.html">Careers</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
         <div class="footer-col"><h3>Legal</h3><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms-of-service.html">Terms of Service</a></li><li><a href="/gdpr-ccpa.html">GDPR/CCPA</a></li></ul></div>
-        <div class="footer-col"><h3>Stay in the loop</h3><div class="newsletter-form" style="display:flex; gap:0.5rem;"><input type="email" placeholder="Your email" style="background:#1e293b; border:1px solid #334155; border-radius:40px; padding:0.5rem; flex:1;"><button style="background:#3b82f6; border:none; padding:0.5rem 1rem; border-radius:40px; color:white;">Subscribe</button></div><div class="social-icons" style="display:flex; gap:1rem; margin-top:1rem;"><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-discord"></i></a></div></div>
+        <div class="footer-col">
+            <h3>Stay in the loop</h3>
+            <p style="color:#94a3b8; font-size:0.8rem;">Get updates and AI tips</p>
+            <!-- ============================================================
+                 Replaced the plain div with a proper Netlify form
+                 so submissions actually reach Netlify and redirect to
+                 /thank-you, matching the pattern used on contact.html,
+                 pricing.html, product.html, careers.html, enterprise.html,
+                 about.html, blog.html, case-studies.html,
+                 privacy-policy.html, terms-of-service.html, and
+                 gdpr-ccpa.html.
+                 ============================================================ -->
+            <form name="newsletter" method="POST" action="/thank-you" data-netlify="true" class="newsletter-form">
+                <input type="hidden" name="form-name" value="newsletter">
+                <input type="email" name="email" placeholder="Your e-mail" required class="newsletter-input">
+                <button type="submit" class="subscribe-btn">Subscribe</button>
+            </form>
+            <div class="social-icons">
+                <a href="https://github.com/genesiscraft-ai" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+                <a href="https://x.com/genesiscraft_ai" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/company/genesiscraft-ai/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://discord.gg/genesiscraftai" target="_blank" rel="noopener"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
     </div>
     <div class="copyright">© 2026 Genesis Craft AI, Inc. All rights reserved.</div>
 </footer>

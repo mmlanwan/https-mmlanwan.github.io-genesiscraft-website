@@ -23,11 +23,43 @@
         p, li { color: #cbd5e1; margin-bottom: 0.5rem; }
         .footer { background: #0f172a; border-top: 1px solid #1e293b; padding: 3rem 2rem 1.5rem; margin-top: 4rem; }
         .footer-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+        /* ============================================================
+           flex: 1 1 160px; min-width: 0 prevents footer
+           columns from overflowing on narrow viewports, consistent
+           with the rest of the marketing site.
+           ============================================================ */
+        .footer-col { flex: 1 1 160px; min-width: 0; }
         .footer-col ul { list-style: none; }
         .footer-col li { margin-bottom: 0.6rem; }
         .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
         .footer-col a:hover { color: #3b82f6; }
         .copyright { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #1e293b; font-size: 0.75rem; color: #64748b; }
+
+        /* ============================================================
+           Newsletter form styles — consistent with other
+           pages so the Netlify form renders correctly and matches
+           the site-wide "Stay in the loop" pattern.
+           ============================================================ */
+        .newsletter-form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+        .newsletter-input {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 0.5rem;
+            border-radius: 40px;
+            color: white;
+            flex: 1;
+            min-width: 0;
+        }
+        .subscribe-btn {
+            background: #3b82f6;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+        }
+        .social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .social-icons a { color: #94a3b8; font-size: 1.2rem; }
 
         /* Header styles */
         .site-header {
@@ -158,13 +190,36 @@
 
     <p>Contact: <a href="mailto:legal@genesiscraft.ai" style="color:#3b82f6;">legal@genesiscraft.ai</a></p>
 </div>
+
 <footer class="footer">
     <div class="footer-container">
         <div class="footer-col"><h3>Product</h3><ul><li><a href="/product.html">Features</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/enterprise.html">Enterprise</a></li><li><a href="/changelog.html">Changelog</a></li></ul></div>
         <div class="footer-col"><h3>Resources</h3><ul><li><a href="/docs.html">Documentation</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/case-studies.html">Case Studies</a></li><li><a href="/api-reference.html">API Reference</a></li></ul></div>
         <div class="footer-col"><h3>Company</h3><ul><li><a href="/about.html">About Us</a></li><li><a href="/careers.html">Careers</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
         <div class="footer-col"><h3>Legal</h3><ul><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms-of-service.html">Terms of Service</a></li><li><a href="/gdpr-ccpa.html">GDPR/CCPA</a></li></ul></div>
-        <div class="footer-col"><h3>Stay in the loop</h3><div class="newsletter-form" style="display:flex; gap:0.5rem;"><input type="email" placeholder="Your email" style="background:#1e293b; border:1px solid #334155; border-radius:40px; padding:0.5rem; flex:1;"><button style="background:#3b82f6; border:none; padding:0.5rem 1rem; border-radius:40px; color:white;">Subscribe</button></div><div class="social-icons" style="display:flex; gap:1rem; margin-top:1rem;"><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-discord"></i></a></div></div>
+        <div class="footer-col">
+            <h3>Stay in the loop</h3>
+            <p style="color:#94a3b8; font-size:0.8rem;">Get updates and AI tips</p>
+            <!-- ============================================================
+                 Replaced the plain div with a proper Netlify form
+                 so submissions actually reach Netlify and redirect to
+                 /thank-you, matching the pattern used on contact.html,
+                 pricing.html, product.html, careers.html, enterprise.html,
+                 about.html, blog.html, case-studies.html, and
+                 privacy-policy.html.
+                 ============================================================ -->
+            <form name="newsletter" method="POST" action="/thank-you" data-netlify="true" class="newsletter-form">
+                <input type="hidden" name="form-name" value="newsletter">
+                <input type="email" name="email" placeholder="Your e-mail" required class="newsletter-input">
+                <button type="submit" class="subscribe-btn">Subscribe</button>
+            </form>
+            <div class="social-icons">
+                <a href="https://github.com/genesiscraft-ai" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+                <a href="https://x.com/genesiscraft_ai" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/company/genesiscraft-ai/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://discord.gg/genesiscraftai" target="_blank" rel="noopener"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
     </div>
     <div class="copyright">© 2026 Genesis Craft AI, Inc. All rights reserved.</div>
 </footer>

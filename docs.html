@@ -193,17 +193,24 @@
             margin: 1rem 0;
             border-left: 3px solid #f59e0b;
         }
-        .stack-grid {
+        /* ============================================================
+           Stack row: four columns on one row on desktop,
+           horizontal scroll on small screens.
+           ============================================================ */
+        .stack-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(4, minmax(220px, 1fr));
             gap: 1.5rem;
             margin: 1.5rem 0;
+            overflow-x: auto;
+            padding-bottom: 1rem;
         }
         .stack-card {
             background: #0f172a;
             border: 1px solid #1e293b;
             border-radius: 20px;
             padding: 1.25rem;
+            min-width: 220px;
         }
         .stack-card h4 {
             color: #ffffff;
@@ -225,6 +232,51 @@
             content: "◆";
             color: #3b82f6;
             font-size: 0.6rem;
+        }
+        /* ============================================================
+           FAQ accordion styles (matches product page)
+           ============================================================ */
+        .faq-item {
+            background: #0f172a;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border: 1px solid #1e293b;
+            overflow: hidden;
+        }
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: left;
+        }
+        .faq-icon {
+            transition: transform 0.3s;
+            color: #3b82f6;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            padding: 0 1.5rem;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #0a0f1c;
+            border-top: 0px solid #2d3a5e;
+            color: #cbd5e1;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 400px;
+            padding: 0 1.5rem 1.5rem;
+            border-top-width: 1px;
         }
         /* Footer */
         .footer {
@@ -249,6 +301,10 @@
         @media (max-width: 800px) {
             .docs-container { flex-direction: column; }
             .sidebar { width: 100%; margin-bottom: 1rem; position: static; }
+            .stack-row {
+                grid-template-columns: repeat(4, minmax(220px, 1fr));
+                overflow-x: auto;
+            }
         }
         @media (max-width: 700px) {
             .header-container { flex-direction: column; gap: 1rem; }
@@ -298,14 +354,15 @@
 
     <div class="content">
 
+        <!-- Quickstart -->
         <div id="quickstart" class="doc-section">
             <h2>Quickstart</h2>
             <p>Genesis Craft AI is a <strong>Full‑Stack AI Developer</strong> that transforms natural language into complete, production‑ready applications — frontend, backend, database, and deployment included.</p>
             <p>There are no API keys or SDKs required to generate your first app. Just describe what you want to build.</p>
             <ol>
                 <li>Go to <a href="/signup.html" style="color:#3b82f6;">genesiscraft.ai/signup</a> and create a free account.</li>
-                <li>Log in to the <a href="/dashboard" style="color:#3b82f6;">Dashboard</a>.</li>
-                <li>Describe your app in plain English.</li>
+                <!-- Removed dashboard login step; after signup user lands in the app directly -->
+                <li>Once signed in, describe your app in plain English using the prompt box.</li>
                 <li>Review the generated full stack and deploy with one click.</li>
             </ol>
             <p>Example prompt:</p>
@@ -313,29 +370,35 @@
             <p>Genesis Craft AI will generate the complete application and present the code, schema, and deployment configuration for your review.</p>
         </div>
 
+        <!-- How It Works -->
         <div id="how-it-works" class="doc-section">
             <h2>How It Works</h2>
             <p>Genesis Craft AI orchestrates a team of specialized AI agents to build your application end‑to‑end.</p>
-            <h3>1. Planner Agent</h3>
+            <!-- Corrected agent list: added Orchestrator, removed Database Agent, separated Validator and Integrator -->
+            <h3>1. Multi‑Agent Orchestrator</h3>
+            <p>Routes tasks, manages execution flow, and performs iterative refinement across all agents. It is the central coordinator that turns your prompt into a structured workflow.</p>
+            <h3>2. Planner Agent</h3>
             <p>Breaks your prompt into a technical architecture: routes, components, data models, and infrastructure requirements.</p>
-            <h3>2. Frontend Agent</h3>
+            <h3>3. Frontend Agent</h3>
             <p>Generates the UI layer — components, state management, routing, and styling — using the framework you requested.</p>
-            <h3>3. Backend Agent</h3>
+            <h3>4. Backend Agent</h3>
             <p>Builds the API, business logic, authentication, and middleware using your chosen backend framework.</p>
-            <h3>4. Database Agent</h3>
-            <p>Designs the schema, writes migrations, and configures ORM/ODM mappings.</p>
-            <h3>5. Integrator &amp; Validator</h3>
-            <p>Checks cross‑layer compatibility, fixes integration issues, and validates the codebase.</p>
-            <h3>6. Deployer Agent</h3>
+            <h3>5. Validator Agent</h3>
+            <p>Performs five‑layer validation to ensure production‑ready quality, catching syntax, security, performance, best‑practice, and architecture issues.</p>
+            <h3>6. Integrator Agent</h3>
+            <p>Merges frontend and backend code, resolves conflicts, and creates a unified project.</p>
+            <h3>7. Deployer Agent</h3>
             <p>Generates Dockerfiles, Kubernetes manifests, CI/CD pipelines, and cloud‑specific deployment configs.</p>
             <div class="note"><i class="fas fa-info-circle"></i> The orchestrator is framework‑agnostic. Specify your preferred stack in the prompt, and it will route tasks to the correct agents.</div>
         </div>
 
+        <!-- Supported Stacks -->
         <div id="supported-stacks" class="doc-section">
             <h2>Supported Stacks</h2>
             <p>Genesis Craft AI supports a wide range of frontend, backend, database, and deployment technologies. Mix and match as needed.</p>
 
-            <div class="stack-grid">
+            <!-- Four columns in a single row (horizontally scrollable on mobile) -->
+            <div class="stack-row">
                 <div class="stack-card">
                     <h4>Frontend Frameworks</h4>
                     <ul>
@@ -383,6 +446,7 @@
             </div>
         </div>
 
+        <!-- Deployment Targets -->
         <div id="deployment" class="doc-section">
             <h2>Deployment Targets</h2>
             <p>By default, Genesis Craft AI prepares your application for containerized deployment. You can request a specific target in your prompt.</p>
@@ -398,16 +462,49 @@
             </ul>
         </div>
 
+        <!-- FAQ (accordion) -->
         <div id="faq" class="doc-section">
             <h2>FAQ</h2>
-            <h3>Is Genesis Craft AI an AI coding assistant?</h3>
-            <p>No. It is a <strong>Full‑Stack AI Developer</strong> that generates the entire application from a description. It does not merely suggest snippets inside an IDE.</p>
-            <h3>Do I need API keys to use it?</h3>
-            <p>No API keys are required to generate applications in the dashboard. API access is available for programmatic workflows on request.</p>
-            <h3>Can I choose my stack?</h3>
-            <p>Yes. Specify your preferred frontend, backend, database, and deployment target in the prompt. If you don’t specify, Genesis Craft AI will choose a sensible default.</p>
-            <h3>Who owns the generated code?</h3>
-            <p>You do. The code is yours to modify, extend, and deploy as you see fit.</p>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Is Genesis Craft AI an AI coding assistant?</span>
+                    <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <p>No. It is a <strong>Full‑Stack AI Developer</strong> that generates the entire application from a description. It does not merely suggest snippets inside an IDE.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Do I need API keys to use it?</span>
+                    <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <p>No API keys are required to generate applications. API access is available for programmatic workflows on request.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Can I choose my stack?</span>
+                    <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes. Specify your preferred frontend, backend, database, and deployment target in the prompt. If you don’t specify, Genesis Craft AI will choose a sensible default.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Who owns the generated code?</span>
+                    <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    <p>You do. The code is yours to modify, extend, and deploy as you see fit.</p>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -421,7 +518,7 @@
         <div class="footer-col"><h3>Stay in the loop</h3>
             <div class="social-icons" style="display:flex; gap:1rem; margin-top:1rem;">
                 <a href="https://github.com/genesiscraft-ai" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-                <a href="https://x.com/genesiscraftai" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                <a href="https://x.com/genesiscraft_ai" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
                 <a href="https://www.linkedin.com/company/genesiscraft-ai/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
                 <a href="https://discord.gg/genesiscraftai" target="_blank" rel="noopener"><i class="fab fa-discord"></i></a>
             </div>
@@ -429,5 +526,25 @@
     </div>
     <div class="copyright">© 2026 Genesis Craft AI, Inc. All rights reserved.</div>
 </footer>
+
+<script>
+    // ============================================================
+    // FAQ accordion – one item open at a time, click to toggle
+    // ============================================================
+    document.querySelectorAll('.faq-item').forEach(item => {
+        const button = item.querySelector('.faq-question');
+        button.addEventListener('click', () => {
+            const isOpen = item.classList.contains('open');
+            // Close all items
+            document.querySelectorAll('.faq-item').forEach(other => other.classList.remove('open'));
+            // Toggle clicked item
+            if (!isOpen) item.classList.add('open');
+        });
+    });
+
+    // Optional: open first FAQ by default (matches product page behavior)
+    const firstFaq = document.querySelector('.faq-item');
+    if (firstFaq) firstFaq.classList.add('open');
+</script>
 </body>
 </html>

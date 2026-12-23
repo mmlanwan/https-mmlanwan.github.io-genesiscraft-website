@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>About Us – Genesis Craft AI</title>
-    <meta name="description" content="Learn about Genesis Craft AI – our mission to democratize software development, our team, and our impact.">
+    <meta name="description" content="Learn about Genesis Craft AI – our mission to democratize software development, our founding team, and our platform.">
     <!-- Google Fonts & Font Awesome -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -35,13 +35,13 @@
             "https://github.com/genesiscraft-ai",
             "https://linkedin.com/company/genesiscraft-ai"
         ],
-        "description": "AI-powered full-stack code generation platform.",
+        "description": "AI-powered full-stack application generation platform. Generates complete, deployable applications from natural language in under two minutes.",
         "founders": [
             {"@type": "Person", "name": "Mathias Mulumba"},
-            {"@type": "Person", "name": "Anthony Tenywa"}
+            {"@type": "Person", "name": "Anthony Tenywa Zirimenya"}
         ],
         "foundingDate": "2026",
-        "numberOfEmployees": 9,
+        "numberOfEmployees": 2,
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "515 N Boundary St.",
@@ -97,12 +97,12 @@
             background-clip: text;
             color: transparent;
             text-decoration: none;
-            display: inline-block;  /* ensures proper wrapping */
+            display: inline-block;
         }
         .logo img {
             height: 32px;
             width: auto;
-            vertical-align: middle; /* aligns with any adjacent text */
+            vertical-align: middle;
         }
         .main-nav ul {
             display: flex;
@@ -219,7 +219,7 @@
             max-width: 1100px;
             margin: 0 auto;
         }
-        .story h2, .mission-values h2, .leadership h2, .investors h2, .impact h2, .join h2 {
+        .story h2, .mission-values h2, .leadership h2, .impact h2, .join h2 {
             font-size: 2.2rem;
             font-weight: 700;
             text-align: center;
@@ -305,6 +305,7 @@
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
+            justify-content: center;
         }
         .team-card {
             background: #1e293b;
@@ -340,6 +341,7 @@
             text-align: center;
         }
         .stat-number { font-size: 2.8rem; font-weight: 800; color: #3b82f6; }
+        .stat-label { font-size: 0.85rem; color: #cbd5e1; margin-top: 0.25rem; }
 
         /* ========== JOIN US ========== */
         .join {
@@ -382,9 +384,6 @@
         .footer-col li { margin-bottom: 0.6rem; }
         .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
         .footer-col a:hover { color: #3b82f6; }
-        /* ============================================================
-           Added newsletter form styles to match other pages
-           ============================================================ */
         .newsletter-form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
         .newsletter-input {
             background: #1e293b;
@@ -422,9 +421,7 @@
         <div class="logo">
             <a href="/index.html">
                 <picture>
-                    <!-- Mobile: show only the icon (adjust breakpoint as needed) -->
                     <source media="(max-width: 768px)" srcset="/logo-icon.svg">
-                    <!-- Desktop: show the full lockup (icon + wordmark) -->
                     <img src="/logo-lockup.svg" alt="Genesis Craft AI">
                 </picture>
             </a>
@@ -450,7 +447,7 @@
     <div class="code-rain" id="codeRain"></div>
     <div class="hero-content">
         <h1>We're Building the Future of Software Development</h1>
-        <p>Genesis Craft AI was founded on a simple belief: everyone should be able to create software. We're a team of AI researchers, developer tools veterans, and passionate engineers on a mission to democratize application development.</p>
+        <p>Genesis Craft AI was founded on a simple belief: everyone should be able to create software. We're a founding team with deep experience in enterprise architecture, cloud infrastructure, and developer tooling, building a platform that turns a description into a running application.</p>
         <a href="/careers.html" class="btn-primary">Join Our Mission →</a>
     </div>
 </section>
@@ -458,14 +455,49 @@
 <!-- OUR STORY (TIMELINE) -->
 <section class="story">
     <div class="container">
-        <h2>From Idea to Impact</h2>
-        <div class="story-subhead">What started as a research project at Xerox Corporation became a mission to transform how software is built.</div>
+        <h2>From Insight to Platform</h2>
+        <div class="story-subhead">Years of enterprise architecture work led to a single question: what if AI could own the entire application assembly loop?</div>
         <div class="timeline">
-            <div class="timeline-item"><div class="timeline-left"></div><div class="timeline-right"><div class="timeline-year">2021</div><div class="timeline-card"><h3>💡 The Insight</h3><p>Our research showed that 70% of developer time is spent on repetitive tasks, not creative problem-solving. We wondered: what if AI could handle the boilerplate?</p></div></div></div>
-            <div class="timeline-item"><div class="timeline-left"><div class="timeline-year">2023</div><div class="timeline-card"><h3>⚙️ The Prototype</h3><p>We built the first version of our multi-agent system. It could generate simple React components from natural language — but we knew it could do more.</p></div></div><div class="timeline-right"></div></div>
-            <div class="timeline-item"><div class="timeline-left"></div><div class="timeline-right"><div class="timeline-year">2025</div><div class="timeline-card"><h3>🚀 The Breakthrough</h3><p>After 18 months of R&D, our five-layer validation engine achieved 92% success rate on complex applications. We knew we had something special.</p></div></div></div>
-            <div class="timeline-item"><div class="timeline-left"><div class="timeline-year">2026</div><div class="timeline-card"><h3>🏢 The Company</h3><p>We incorporated Genesis Craft AI, assembled a founding team of 4, and launched a private beta with 500 developers. Our mission to democratize software development began in earnest.</p></div></div><div class="timeline-right"></div></div>
-            <div class="timeline-item"><div class="timeline-left"></div><div class="timeline-right"><div class="timeline-year">2026</div><div class="timeline-card"><h3>🌍 The Launch</h3><p>Today, thousands of developers use Genesis Craft AI to build faster, better, and more creatively. Our team has grown to 9, and we’re just getting started.</p></div></div></div>
+            <div class="timeline-item">
+                <div class="timeline-left"></div>
+                <div class="timeline-right">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-card">
+                        <h3>💡 The Insight</h3>
+                        <p>Years of enterprise architecture work made the pattern clear: most developer time goes to repetitive assembly and validation, not creative problem-solving. The question was whether AI could own the entire assembly loop.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-left">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-card">
+                        <h3>⚙️ The Architecture</h3>
+                        <p>Designed the multi-agent orchestration system: six specialized agents coordinated by a deterministic orchestrator, with a five-layer validation engine to catch defects before they reach the developer.</p>
+                    </div>
+                </div>
+                <div class="timeline-right"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-left"></div>
+                <div class="timeline-right">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-card">
+                        <h3>🏢 The Company</h3>
+                        <p>Incorporated Genesis Craft AI in Delaware, filed two patent applications covering the orchestration system and the validation engine, and opened the platform to private beta.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-left">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-card">
+                        <h3>🚀 The Platform</h3>
+                        <p>Production-ready on Amazon EKS with billing live, 2,500+ developers on the waitlist, and three enterprise pilots. The platform generates complete, deployable applications in under two minutes.</p>
+                    </div>
+                </div>
+                <div class="timeline-right"></div>
+            </div>
         </div>
         <div style="text-align:center; margin-top:2rem;"><a href="/careers.html" class="btn-primary">Be Part of the Story →</a></div>
     </div>
@@ -489,17 +521,34 @@
 <!-- LEADERSHIP TEAM -->
 <section class="leadership">
     <div class="container">
-        <h2>Meet the Team Behind the Magic</h2>
-        <div class="story-subhead">We're researchers, engineers, and product builders who've been there before — and we're here to build something extraordinary.</div>
+        <h2>Meet the Founders</h2>
+        <div class="story-subhead">Genesis Craft AI is built by a small founding team with deep experience in enterprise architecture, cloud infrastructure, and developer tooling.</div>
         <div class="team-grid">
-            <div class="team-card"><div class="team-photo"><i class="fas fa-user-circle fa-4x"></i></div><div class="team-info"><div class="team-name">Mathias Mulumba</div><div class="team-title">President, Co‑Founder & AI Architect</div><div class="team-bio">Designed and built the production‑ready AI code generation platform from scratch, architecting multi‑agent orchestration with five‑layer validation and patent‑pending IP.</div><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
-            <div class="team-card"><div class="team-photo"><i class="fas fa-user-circle fa-4x"></i></div><div class="team-info"><div class="team-name">Sarah Chen</div><div class="team-title">CEO </div><div class="team-bio">Ex‑CTO, led AI initiatives at Google. 15 years at the intersection of AI and developer tools.</div><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
-            <div class="team-card"><div class="team-photo"><i class="fas fa-user-circle fa-4x"></i></div><div class="team-info"><div class="team-name">Michael Rodriguez</div><div class="team-title">CTO</div><div class="team-bio">Built the AI code generation platform acquired by GitHub. 20+ patents in machine learning and multi-agent systems.</div><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
-            <div class="team-card"><div class="team-photo"><i class="fas fa-user-circle fa-4x"></i></div><div class="team-info"><div class="team-name">Dr. Priya Patel</div><div class="team-title">Head of AI</div><div class="team-bio">PhD in Computer Science from Stanford. Previously led research at OpenAI focused on code generation models.</div><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
-            <div class="team-card"><div class="team-photo"><i class="fas fa-user-circle fa-4x"></i></div><div class="team-info"><div class="team-name">Elena Volkov</div><div class="team-title">Head of Engineering</div><div class="team-bio">Led engineering teams at Stripe and AWS. Expert in building scalable, reliable infrastructure.</div><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
-            <div class="team-card"><div class="team-photo"><i class="fas fa-user-circle fa-4x"></i></div><div class="team-info"><div class="team-name">Anthony Tenywa</div><div class="team-title">Head of Developer Relations & Co‑Founder</div><div class="team-bio">Long-time developer advocate, creator of popular open-source tools. Connects our community with our product.</div><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+            <div class="team-card">
+                <div class="team-photo"><i class="fas fa-user-circle fa-4x"></i></div>
+                <div class="team-info">
+                    <div class="team-name">Mathias Mulumba</div>
+                    <div class="team-title">President, Co-Founder &amp; AI Architect</div>
+                    <div class="team-bio">Designed and built the production-ready AI code generation platform from scratch, architecting the multi-agent orchestration system and five-layer validation engine. 15+ years in enterprise architecture and cloud infrastructure across Xerox, AHEAD, and Nassau Reinsurance. AWS Solutions Architect Professional, Azure Solutions Architect Expert, Google Cloud Professional Cloud Architect.</div>
+                    <div class="team-social">
+                        <a href="https://www.linkedin.com/company/genesiscraft-ai/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/genesiscraft_ai" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo"><i class="fas fa-user-circle fa-4x"></i></div>
+                <div class="team-info">
+                    <div class="team-name">Anthony Tenywa Zirimenya</div>
+                    <div class="team-title">Co-Founder &amp; Developer Advocate</div>
+                    <div class="team-bio">Leads developer relations and community engagement for Genesis Craft AI. Long-time developer advocate with experience connecting developer communities with the tools they rely on.</div>
+                    <div class="team-social">
+                        <a href="https://www.linkedin.com/company/genesiscraft-ai/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/genesiscraft_ai" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div style="text-align:center; margin-top:2rem;"><a href="/careers.html" style="color:#3b82f6;">Meet the entire team →</a></div>
     </div>
 </section>
 
@@ -508,13 +557,13 @@
     <div class="container">
         <h2>Genesis Craft AI by the Numbers</h2>
         <div class="stats-grid" id="statsGrid">
-            <div><div class="stat-number" data-target="2500">0</div><div class="stat-label">Active developers</div></div>
-            <div><div class="stat-number" data-target="45000">0</div><div class="stat-label">Applications generated</div></div>
+            <div><div class="stat-number" data-target="2500">0</div><div class="stat-label">Developers on the waitlist</div></div>
             <div><div class="stat-number" data-target="92">0</div><div class="stat-label">Generation success rate (%)</div></div>
-            <div><div class="stat-number" data-target="99.5">0</div><div class="stat-label">Platform uptime (%)</div></div>
-            <div><div class="stat-number" data-target="15">0</div><div class="stat-label">Supported frameworks</div></div>
-            <div><div class="stat-number" data-target="6">0</div><div class="stat-label">Countries with enterprise customers</div></div>
-            <div><div class="stat-number" data-target="2.5">0</div><div class="stat-label">$M+ saved in dev costs</div></div>
+            <div><div class="stat-number" data-target="85">0</div><div class="stat-label">Automated defect remediation (%)</div></div>
+            <div><div class="stat-number" data-target="6">0</div><div class="stat-label">Specialized agents in orchestration</div></div>
+            <div><div class="stat-number" data-target="5">0</div><div class="stat-label">Validation layers</div></div>
+            <div><div class="stat-number" data-target="9">0</div><div class="stat-label">Deployment targets supported</div></div>
+            <div><div class="stat-number" data-target="2">0</div><div class="stat-label">Patent applications filed</div></div>
         </div>
     </div>
 </section>
